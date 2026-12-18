@@ -51,11 +51,15 @@ powershell.exe -NoProfile -File .\launcher\build.ps1
 双击 `build\WelcomeYu.exe`，保留同目录的 `Welcome Yu.mp4`。构建脚本只生成这两个文件，原有快捷方式保持不变。<br>
 Double-click `build\WelcomeYu.exe` and keep `Welcome Yu.mp4` beside it. The build creates these two files and leaves existing shortcuts untouched.
 
-| 状态 / State | 中文 | English |
-| --- | --- | --- |
-| 冷启动 / Cold start | 应用进程未运行时，启动器打开应用，等窗口进入前台后播放一次。 | If the app is closed, the launcher opens it and plays the intro once its window comes to the foreground. |
-| 后台唤醒 / Resume | 应用仍在后台运行时，直接唤醒窗口。 | If the app is running in the background, the launcher brings it forward without replaying the intro. |
-| 切换窗口 / Switch away | 播放中切换到其他窗口，动画随即关闭。 | Switching to another window closes the overlay. |
+- **冷启动 · Cold start**<br>
+  应用已完全退出时，启动器会打开应用，等窗口进入前台后播放一次。<br>
+  If the app has fully quit, the launcher opens it and plays the intro once the window comes to the foreground.
+- **后台唤醒 · Resume**<br>
+  应用仍在后台运行时，启动器直接唤醒窗口。<br>
+  If the app is running in the background, the launcher brings it forward without replaying the intro.
+- **切换窗口 · Switch away**<br>
+  播放中切换到其他窗口，动画随即关闭。<br>
+  Switching to another window closes the overlay.
 
 如果只看到了主窗口，请先确认应用已完全退出，再从 `WelcomeYu.exe` 启动。可用 `Get-StartApps` 核对本机应用 ID 与 [Launch.cs](launcher/Launch.cs) 中的 `AppId`。<br>
 If the intro is skipped, fully quit the app and launch it through `WelcomeYu.exe`. Use `Get-StartApps` to compare your installed app ID with `AppId` in [Launch.cs](launcher/Launch.cs).
@@ -76,11 +80,15 @@ The default output is `build/rendered.mp4` with 501 frames. For another take, pa
 
 ## 修改动画 · Customize the animation
 
-| 源码 / Source | 中文 | English |
-| --- | --- | --- |
-| [`animation/render.py`](animation/render.py) | 在 `hand_lettering()` 里修改字形，在 `brush_widths()` 里调整笔压。每个字母都由曲线绘制。 | Edit the letterforms in `hand_lettering()` and the stroke weight in `brush_widths()`. Every letter is drawn with curves. |
-| [`animation/geometry.py`](animation/geometry.py) | `Stroke` 对三次贝塞尔曲线等距采样，`pen_timeline()` 分配书写和抬笔的时间。 | `Stroke` samples cubic Bézier curves at even distances. `pen_timeline()` times each stroke and pen lift. |
-| [`launcher/Launch.cs`](launcher/Launch.cs) | `IntroWindow` 跟随应用窗口，在第 7.08 秒开始展开圆形遮罩。 | `IntroWindow` tracks the app window and opens a circular aperture at 7.08 seconds. |
+- [**字形与笔压 · Lettering**](animation/render.py)<br>
+  每个字母都由曲线绘制。在 `hand_lettering()` 里修改字形，在 `brush_widths()` 里调整笔压。<br>
+  Each letter is drawn with curves. Edit the shapes in `hand_lettering()` and the stroke weight in `brush_widths()`.
+- [**路径与节奏 · Timing**](animation/geometry.py)<br>
+  `Stroke` 对三次贝塞尔曲线等距采样，`pen_timeline()` 分配书写和抬笔的时间。<br>
+  `Stroke` samples cubic Bézier curves at even distances. `pen_timeline()` times each stroke and pen lift.
+- [**窗口过渡 · Window reveal**](launcher/Launch.cs)<br>
+  `IntroWindow` 跟随应用窗口，从第 7.08 秒开始展开圆形遮罩。<br>
+  `IntroWindow` tracks the app window and opens a circular aperture at 7.08 seconds.
 
 ---
 
