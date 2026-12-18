@@ -6,6 +6,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/JoY-423/welcome-yu/releases/download/v1.0.0/WelcomeYu-v1.0.0-win-x64.zip"><strong>下载便携版 · Download ZIP</strong></a>
+  &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp;
+  <a href="https://github.com/JoY-423/welcome-yu/releases/tag/v1.0.0">v1.0.0 / SHA-256</a>
+</p>
+
+<p align="center">
   <a href="media/Welcome%20Yu.mp4">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="docs/title.png">
@@ -39,17 +45,11 @@ The preview and stills come from the [original silent MP4](media/Welcome%20Yu.mp
 只想看动画，直接打开上方原片即可。要在冷启动时播放，请先安装 Windows 版 ChatGPT。启动器面向 64 位 Windows，使用 .NET Framework 4.x 和 WPF。<br>
 To watch the animation, open the video above. For playback on a cold start, install the ChatGPT desktop app on 64-bit Windows. The launcher uses .NET Framework 4.x and WPF.
 
-在 PowerShell 中获取源码并编译。<br>
-Clone and build in PowerShell.
+下载 [Windows x64 便携包](https://github.com/JoY-423/welcome-yu/releases/download/v1.0.0/WelcomeYu-v1.0.0-win-x64.zip)，完整解压后双击 `WelcomeYu.exe`。请将 `Welcome Yu.mp4` 放在同一文件夹内。这个版本无需编译，也无需安装 Python。<br>
+Download the [Windows x64 ZIP](https://github.com/JoY-423/welcome-yu/releases/download/v1.0.0/WelcomeYu-v1.0.0-win-x64.zip), extract the entire archive, then double-click `WelcomeYu.exe`. Keep `Welcome Yu.mp4` beside it. No compilation or Python installation is required.
 
-```powershell
-git clone https://github.com/JoY-423/welcome-yu.git
-cd welcome-yu
-powershell.exe -NoProfile -File .\launcher\build.ps1
-```
-
-双击 `build\WelcomeYu.exe`，保留同目录的 `Welcome Yu.mp4`。构建脚本只生成这两个文件，原有快捷方式保持不变。<br>
-Double-click `build\WelcomeYu.exe` and keep `Welcome Yu.mp4` beside it. The build creates these two files and leaves existing shortcuts untouched.
+启动器未签名，可在[发布页](https://github.com/JoY-423/welcome-yu/releases/tag/v1.0.0)核对 ZIP 的 SHA-256。原有快捷方式保持不变，日常使用可为 `WelcomeYu.exe` 创建桌面快捷方式。<br>
+The launcher is unsigned. Check the ZIP's SHA-256 on the [release page](https://github.com/JoY-423/welcome-yu/releases/tag/v1.0.0). Existing shortcuts remain unchanged. You can create a desktop shortcut to `WelcomeYu.exe` for everyday use.
 
 - **冷启动 · Cold start**<br>
   应用已完全退出时，启动器会打开应用，等窗口进入前台后播放一次。<br>
@@ -63,6 +63,20 @@ Double-click `build\WelcomeYu.exe` and keep `Welcome Yu.mp4` beside it. The buil
 
 如果只看到了主窗口，请先确认应用已完全退出，再从 `WelcomeYu.exe` 启动。可用 `Get-StartApps` 核对本机应用 ID 与 [Launch.cs](launcher/Launch.cs) 中的 `AppId`。<br>
 If the intro is skipped, fully quit the app and launch it through `WelcomeYu.exe`. Use `Get-StartApps` to compare your installed app ID with `AppId` in [Launch.cs](launcher/Launch.cs).
+
+<details>
+<summary>从源码编译启动器（可选） · Build the launcher from source (optional)</summary>
+
+在 PowerShell 中运行以下命令。构建脚本会在 `build` 目录生成启动器并复制原片。<br>
+Run these commands in PowerShell. The build script places the launcher and a copy of the original video in `build`.
+
+```powershell
+git clone https://github.com/JoY-423/welcome-yu.git
+cd welcome-yu
+powershell.exe -NoProfile -File .\launcher\build.ps1
+```
+
+</details>
 
 ## 重新渲染 · Render the animation
 
